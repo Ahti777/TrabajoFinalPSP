@@ -49,6 +49,8 @@ public class Carrera { // Creo la clase, se llama igual que el archivo
             } // Suelta la llave para que pase el siguiente. Sale BIEN
         });
         lanzar(c.atomico::incrementAndGet); // Los 4 hilos suman en el atómico, cada vez suma 1 de golpe. Sale BIEN
+        // synchronized usa un candado: solo un hilo entra y los demás esperan bloqueados. Sirve para proteger cualquier bloque de código. 
+        // AtomicInteger no bloquea: usa una instrucción del procesador (CAS) que suma 1 de golpe y, si coincide con otro hilo, reintenta al momento. Es más rápido, pero solo sirve para una variable.
 
         System.out.println("\nPRUEBA " + numero); // Escribo el número de prueba (\n deja una línea en blanco antes)
         System.out.println("Valor esperado: " + esperado); // Lo que debería salir
