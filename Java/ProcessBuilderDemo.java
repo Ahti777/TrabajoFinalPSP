@@ -24,32 +24,38 @@ public class ProcessBuilderDemo { // Creo la clase, se llama igual que el archiv
     }
 
     /** Lanza un proceso hijo (ConversorFoto), le pasa la foto y lee lo que responde. */
-    private static void convertirFoto(String foto)
+        private static void convertirFoto(String foto)
             throws IOException, InterruptedException { // Puede fallar al lanzar el proceso o al esperarlo
 
-        System.out.println("\n[PADRE] Inicio de conversión: " + foto); // Aviso de qué foto voy a convertir
+                System.out.println("\n[PADRE] Inicio de conversión: " + foto); // Aviso de qué foto voy a convertir
 
-        // Preparo la orden, cada palabra va por separado. Es como escribir en la terminal:
-        // java -cp <carpeta> ConversorFoto
-        List<String> orden = List.of(
+                // Preparo la orden, cada palabra va por separado. Es como escribir en la terminal:
+                // java -cp <carpeta> ConversorFoto
+                List<String> orden = List.of(
                 ejecutableJava(), // El programa java
                 "-cp", // Le digo que a continuación va la carpeta de las clases
                 System.getProperty("java.class.path"), // La misma carpeta de clases que usa el padre
                 "ConversorFoto" // El programa que quiero que ejecute el hijo
+                /*
+                Posición 0: el programa que se ejecuta
+                Posición 1: a continuación le digo donde están las clases
+                Posición 2: la carpeta dónde están las clases
+                Posición 3: la clase que debe de arrancar
+                */
         );
 
         Process proceso = new ProcessBuilder(orden) // Preparo el proceso con la orden (todavía no arranca)
                 .redirectErrorStream(true) // Junto los errores del hijo con su salida normal, así los leo todos juntos
                 .start(); // Arranco el proceso hijo. "proceso" es el mando para controlarlo
 
-        // Le envío al hijo el nombre de la foto
-        try (BufferedWriter haciaHijo = new BufferedWriter( // El try cierra solo el escritor al acabar
-                new OutputStreamWriter( // Convierte mi texto en bytes
-                        proceso.getOutputStream(), // El "tubo" por el que escribo en la entrada del hijo
+                // Le envío al hijo el nombre de la foto
+                try (BufferedWriter haciaHijo = new BufferedWriter( // Pones un bolígrafo delante del traductor, que te da dos facilidades: 1. newLine(), para escribir un salto de línea fácilmente. y 2. Un búfer: guarda lo que escribes y lo envía de golpe, que es más eficiente.
+                new OutputStreamWriter( // Pones un traductor delante del tubo: tú le das texto ("foto1.jpg") y él lo convierte en bytes.
+                        proceso.getOutputStream(), // El "tubo" por el que escribo desde el padre la entrada del hijo / o sabe enviar bytes
                         StandardCharsets.UTF_8))) { // En UTF-8 para que no se rompan las tildes
 
-            haciaHijo.write(foto); // Escribo el nombre de la foto
-            haciaHijo.newLine(); // Añado un salto de línea, porque el hijo lee con readLine()
+                        haciaHijo.write(foto); // Escribo el nombre de la foto
+                        haciaHijo.newLine(); // Añado un salto de línea, porque el hijo lee con readLine()
 
         } // Al cerrarse, el texto se envía de verdad y el hijo sabe que no le mando nada más
 
