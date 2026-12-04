@@ -1,0 +1,11 @@
+Consumidor procesa foto 1
+Productor añade foto 1 | elementos en cola: 1
+Productor añade foto 2 | elementos en cola: 1
+Productor añade foto 3 | elementos en cola: 2
+Consumidor procesa foto 2
+Productor añade foto 4 | elementos en cola: 2
+Consumidor procesa foto 3
+Productor añade foto 5 | elementos en cola: 2
+Consumidor procesa foto 4
+Consumidor procesa foto 5
+Productor y consumidor han terminado.

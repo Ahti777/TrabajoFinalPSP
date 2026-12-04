@@ -1,0 +1,5 @@
+[ANTES] Proceso principal PID=19132
+
+[HIJO]  PID=19133 | PPID=19132 | contador=101
+
+[PADRE] PID=19132 | PPID=19080 | hijo=19133 | contador=100

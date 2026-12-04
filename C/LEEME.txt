@@ -1,0 +1,57 @@
+PSP - PIXELLOTE - PROGRAMAS C - FICHA B
+=======================================
+
+CONTENIDO
+---------
+fork.c       Crea un hijo con fork(), modifica una variable en el hijo y
+             demuestra que el padre conserva su copia; utiliza waitpid().
+cuantos.c    Acertijo fork() de la ficha B:
+             if (fork() > 0) { fork(); fork(); }
+             El resultado es 5 procesos en total.
+lanzador.c  Integra fork(), execvp() y waitpid(). Antes de execvp(), el hijo
+             incrementa su copia de contador de 100 a 101; el padre conserva
+             100. Ejecuta uname y una orden inexistente, recogiendo 0 y 127.
+
+CADA PROGRAMA TIENE SU SALIDA
+-----------------------------
+Cada fuente .c tiene al lado su correspondiente archivo *_salida.txt.
+
+COMPILACION (macOS o Linux)
+---------------------------
+  gcc -Wall -Wextra -o fork fork.c
+  gcc -Wall -Wextra -o cuantos cuantos.c
+  gcc -Wall -Wextra -o lanzador lanzador.c
+
+EJECUCION
+---------
+  ./fork
+  ./cuantos
+  ./lanzador
+
+RESULTADOS QUE DEBEN COINCIDIR CON LA FICHA B
+---------------------------------------------
+fork: el hijo muestra contador=101 y el padre contador=100.
+cuantos: aparecen cinco procesos (el original y cuatro descendientes).
+lanzador: uname termina con codigo 0; la orden inexistente hace que execvp()
+falle y el hijo termine con codigo 127. El padre conserva contador=100.
+
+INCIDENCIA Y DEPURACION
+-----------------------
+La orden inventada produce deliberadamente "No such file or directory". No
+es un fallo sin controlar: el hijo detecta que execvp() ha fallado, informa
+con perror() y termina con _exit(127); el padre recoge ese codigo con waitpid().
+
+ENTORNO DE LAS EJECUCIONES INCLUIDAS
+------------------------------------
+La compilacion y ejecucion de lanzador.c integrado se verifico en Debian Linux
+x86_64, kernel 6.18.57, GCC 14.2.0 y 3 CPU logicas. Las salidas incluidas de
+fork.c y cuantos.c corresponden a la ejecucion facilitada desde macOS Darwin
+27.2.0, arquitectura ARM64. Los PID y el orden de las lineas cambian en cada
+lanzamiento; lo importante son las relaciones padre/hijo y los valores.
+
+En Windows nativo no estan disponibles directamente fork(), execvp() y
+waitpid(); usar macOS, Linux o WSL 2 con Ubuntu.
+
+Para consultar los procesadores logicos del equipo de defensa:
+  macOS: sysctl -n hw.logicalcpu
+  Linux: nproc

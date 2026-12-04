@@ -1,0 +1,17 @@
+[PADRE] PID del programa principal: 3535
+
+[PADRE] Inicio de conversión: foto1.jpg
+[HIJO] Conversión terminada: foto1.jpg
+[PADRE] PID hijo: 3553 | código de salida: 0
+
+[PADRE] Inicio de conversión: foto2.png
+[HIJO] Conversión terminada: foto2.png
+[PADRE] PID hijo: 3572 | código de salida: 0
+
+[PADRE] Inicio de conversión: foto_error.jpg
+[HIJO] Error simulado al convertir foto_error.jpg
+[PADRE] PID hijo: 3590 | código de salida: 2
+
+[PADRE] Probando una orden que no existe...
+No se pudo iniciar el proceso: IOException
+Mensaje del sistema: Cannot run program "orden_que_no_existe_pixel": Exec failed, error: 2 (No such file or directory) 

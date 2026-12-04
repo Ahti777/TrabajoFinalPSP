@@ -1,0 +1,21 @@
+Fotos: 4 | máximo de conversiones simultáneas: 3
+INICIA foto1.jpg | conversiones activas: 1
+INICIA foto2.jpg | conversiones activas: 2
+INICIA foto3.jpg | conversiones activas: 3
+  Conversión terminada: foto3.jpg
+TERMINA foto3.jpg | código: 0
+Libera foto3.jpg | conversiones activas: 2
+INICIA foto4.jpg | conversiones activas: 3
+  Conversión terminada: foto1.jpg
+  Conversión terminada: foto2.jpg
+TERMINA foto1.jpg | código: 0
+Libera foto1.jpg | conversiones activas: 2
+TERMINA foto2.jpg | código: 0
+Libera foto2.jpg | conversiones activas: 1
+  Conversión terminada: foto4.jpg
+TERMINA foto4.jpg | código: 0
+Libera foto4.jpg | conversiones activas: 0
+
+Todas las fotografías han terminado.
+Máximo de conversiones observado: 3
+Límite configurado: 3

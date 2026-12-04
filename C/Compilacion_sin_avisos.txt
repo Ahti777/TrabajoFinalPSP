@@ -1,0 +1,6 @@
+Comandos ejecutados:
+  gcc -Wall -Wextra -o fork fork.c
+  gcc -Wall -Wextra -o cuantos cuantos.c
+  gcc -Wall -Wextra -o lanzador lanzador.c
+
+Resultado: los tres programas compilaron correctamente con GCC 14.2.0; no se emitieron errores ni avisos.

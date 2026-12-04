@@ -1,0 +1,4 @@
+Comando ejecutado:
+  javac -encoding UTF-8 -Xlint:all *.java
+
+Resultado: compilacion correcta con OpenJDK 21.0.12.1; no se emitieron errores ni avisos.

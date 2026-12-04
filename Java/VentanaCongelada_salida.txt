@@ -1,0 +1,8 @@
+PRUEBA VISUAL - VentanaCongelada.java
+
+Boton MAL: al ejecutar la tarea lenta en el hilo de interfaz, la ventana deja de responder y el reloj se detiene durante aproximadamente 5 segundos.
+
+Boton BIEN: al ejecutar la tarea en un hilo trabajador, la ventana sigue respondiendo y el reloj continua actualizandose. Al terminar, el EDT actualiza el estado.
+
+Comprobacion visual confirmada por el usuario en su equipo.
+No hay una salida de consola para esta aplicacion Swing.

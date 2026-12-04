@@ -1,0 +1,20 @@
+DEMOSTRACION: fork() + execvp() + waitpid()
+La variable contador empieza en 100 en cada prueba.
+
+[PADRE] Antes de fork: PID=3891 | contador=100
+[PADRE] He creado el proceso hijo PID=3892
+[HIJO] PID=3892 | PPID=3891 | copia del contador=101
+[HIJO] Voy a ejecutar: uname
+Linux 2c07f7f8d5e6 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+[PADRE] Tras waitpid: contador=100
+[PADRE] El hijo termino con codigo 0
+Codigo de uname: 0
+
+[PADRE] Antes de fork: PID=3891 | contador=100
+[PADRE] He creado el proceso hijo PID=3893
+[HIJO] PID=3893 | PPID=3891 | copia del contador=101
+[HIJO] Voy a ejecutar: orden_inventada_pixel
+orden_inventada_pixel: No such file or directory
+[PADRE] Tras waitpid: contador=100
+[PADRE] El hijo termino con codigo 127
+Codigo de la orden inexistente: 127

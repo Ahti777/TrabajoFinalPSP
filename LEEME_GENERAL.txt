@@ -1,0 +1,30 @@
+PSP - PIXELLOTE - FICHA B
+CODIGOS FUENTE + SALIDAS / EVIDENCIAS
+====================================
+
+Este paquete reune los codigos Java y C y un archivo de salida/evidencia para
+cada programa.
+
+IMPORTANTE SOBRE LA PROCEDENCIA DE LAS SALIDAS
+----------------------------------------------
+1) Archivos con "real_usuario" son salidas que el alumno aporto desde sus
+   ejecuciones (Windows o macOS, segun indica cada nombre).
+2) Archivos con "verificacion_linux" son ejecuciones reales realizadas para
+   comprobar los codigos en un entorno Debian Linux x86_64 (OpenJDK 21.0.12 y
+   GCC 14.2.0). No deben presentarse como ejecutadas en el ordenador del alumno.
+3) VentanaCongelada no produce una salida de consola util: se incluye una nota
+   de la comprobacion visual confirmada por el alumno.
+4) Para tener evidencia completamente propia de la maquina usada en el examen,
+   vuelve a ejecutar los comandos indicados en las notas de cada carpeta y
+   conserva esas salidas junto a las de verificacion.
+
+FICHA B
+-------
+- Planificacion: P1=4, P2=7, P3=2, P4=5.
+- Round Robin: quantum=3.
+- Hilos para Carrera: N=4, M=400.000 por hilo; esperado=1.600.000.
+- SemaphoreFotos: N=4 fotos/hilos, K=3 conversiones simultaneas.
+- Bernstein: S1 a=b*2; S2 c=b+1; S3 b=5.
+- Acertijo fork: if (fork() > 0) { fork(); fork(); } -> 5 procesos.
+
+No se han inventado PID ni salidas. Los PID y el orden de ejecucion varian.

@@ -1,0 +1,36 @@
+Ficha B: N=4 hilos por cada modalidad.
+
+DEMO 1: N=4 usando herencia de Thread
+Thread-Foto-1 | prioridad=1
+Thread-Foto-2 | prioridad=5
+Thread-Foto-3 | prioridad=5
+Thread-Foto-4 | prioridad=10
+Las prioridades son orientativas; no garantizan el orden.
+Thread-Foto-3 convierte foto3.jpg en Thread-Foto-3
+Thread-Foto-2 convierte foto2.jpg en Thread-Foto-2
+Thread-Foto-1 convierte foto1.jpg en Thread-Foto-1
+Thread-Foto-4 convierte foto4.jpg en Thread-Foto-4
+Han terminado los 4 hilos.
+
+DEMO 2: N=4 usando Runnable
+Runnable-Foto-1 | prioridad=1
+Runnable-Foto-2 | prioridad=5
+Runnable-Foto-3 | prioridad=5
+Runnable-Foto-4 | prioridad=10
+Las prioridades son orientativas; no garantizan el orden.
+Runnable-Foto-1 ejecuta Runnable para foto1.jpg
+Runnable-Foto-2 ejecuta Runnable para foto2.jpg
+Runnable-Foto-3 ejecuta Runnable para foto3.jpg
+Runnable-Foto-4 ejecuta Runnable para foto4.jpg
+Han terminado los 4 hilos.
+
+LLAMAR A run() DIRECTAMENTE
+Thread-Foto-99 convierte foto99.jpg en main
+La llamada directa a run() se ejecutó en: main
+
+ESTADOS DEL HILO (getState)
+Antes de start(): NEW
+Durante el bucle: RUNNABLE
+Esperando el permiso: WAITING
+Durante sleep(): TIMED_WAITING
+Después de join(): TERMINATED

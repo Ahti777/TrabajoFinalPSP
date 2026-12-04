@@ -1,0 +1,25 @@
+Hilos: 4 | Vueltas por hilo: 400000 | Incrementos esperados: 1600000
+Se realizan tres pruebas independientes.
+
+PRUEBA 1
+Valor esperado: 1600000
+Sin protección: 649794
+Con volatile:   453308
+synchronized:   1600000
+AtomicInteger:  1600000
+
+PRUEBA 2
+Valor esperado: 1600000
+Sin protección: 414791
+Con volatile:   902285
+synchronized:   1600000
+AtomicInteger:  1600000
+
+PRUEBA 3
+Valor esperado: 1600000
+Sin protección: 478853
+Con volatile:   942571
+synchronized:   1600000
+AtomicInteger:  1600000
+
+Nota: una condición de carrera no garantiza que se pierdan incrementos en todas las ejecuciones.

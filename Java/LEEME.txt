@@ -1,0 +1,78 @@
+PSP - PIXELLOTE - PROGRAMAS JAVA - FICHA B
+==========================================
+
+CONTENIDO
+---------
+ProcessBuilderDemo.java       Crea procesos externos con ProcessBuilder, envia
+                              el nombre de una foto por stdin, lee stdout,
+                              espera y recoge el codigo de salida. Prueba una
+                              orden inexistente.
+ConversorFoto.java            Programa hijo utilizado como conversor didactico.
+HolaHilos.java                N=4 con herencia de Thread y N=4 con Runnable;
+                              start(), run(), join(), getState() y prioridades.
+Carrera.java                  4 hilos x 400.000 incrementos; tres pruebas;
+                              sin proteccion, volatile, synchronized y AtomicInteger.
+SemaphoreFotos.java            N=4 fotos/hilos y K=3 procesos simultaneos; usa
+                              ProcessBuilder, Semaphore y join().
+VentanaCongelada.java          Contrasta una tarea lenta en el EDT con un hilo
+                              trabajador y SwingUtilities.invokeLater().
+ProductorConsumidorCola.java   Ejercicio opcional con BlockingQueue.
+
+CADA PROGRAMA TIENE SU SALIDA
+-----------------------------
+Cada archivo *_salida.txt se encuentra junto al fuente correspondiente.
+VentanaCongelada no imprime una salida de consola: su TXT recoge el resultado
+observado en la prueba visual.
+
+COMPILACION
+-----------
+Requisito: JDK 21 o posterior. Para evitar problemas con tildes en los textos,
+indicar explicitamente UTF-8:
+
+  javac -encoding UTF-8 -Xlint:all *.java
+
+La compilacion verificada no produjo avisos.
+
+EJECUCION
+---------
+  java ProcessBuilderDemo
+  java HolaHilos
+  java Carrera
+  java SemaphoreFotos
+  java VentanaCongelada
+  java ProductorConsumidorCola
+
+ConversorFoto se lanza como proceso hijo por ProcessBuilderDemo y
+SemaphoreFotos. Puede probarse por separado con:
+  echo foto_demo.jpg | java ConversorFoto
+
+RESULTADOS QUE DEBEN COINCIDIR CON LA FICHA B
+---------------------------------------------
+HolaHilos: cuatro trabajadores con Thread y, en una segunda prueba, cuatro
+trabajadores con Runnable. Ambos grupos terminan mediante join().
+Carrera: valor esperado = 4 x 400.000 = 1.600.000.
+SemaphoreFotos: cuatro fotos, cuatro hilos y maximo de tres conversiones
+externas activas. La salida incluida alcanza un maximo observado de 3.
+
+INCIDENCIA Y DEPURACION
+-----------------------
+En una salida de Windows aparecio "Conversi?n" en lugar de "Conversion" con
+acento. La causa era una discrepancia de codificacion del texto de salida.
+La compilacion de referencia se hizo explicitamente con UTF-8:
+  javac -encoding UTF-8 -Xlint:all *.java
+En Windows, si la consola sigue mostrando caracteres incorrectos, puede
+cambiarse a UTF-8 antes de ejecutar:
+  chcp 65001
+
+ENTORNO DE LAS EJECUCIONES INCLUIDAS
+------------------------------------
+La verificacion de HolaHilos, SemaphoreFotos, ProcessBuilderDemo, ConversorFoto
+y ProductorConsumidorCola se realizo con OpenJDK 21.0.12.1 en Debian Linux
+x86_64, kernel 6.18.57, con 3 CPU logicas. La salida de Carrera corresponde a
+la ejecucion de ficha B facilitada desde Windows 10.0.26200.9974. La prueba
+visual de VentanaCongelada fue confirmada por el usuario.
+
+Para obtener los datos del equipo donde se haga la defensa:
+  Windows PowerShell: (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
+  macOS: sysctl -n hw.logicalcpu
+  Linux: nproc
